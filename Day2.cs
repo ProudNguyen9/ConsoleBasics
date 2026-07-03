@@ -6,6 +6,8 @@ public static class Day02
     {
         while (true)
         {
+             Console.Clear();
+            Console.WriteLine("===== Day2 =====");
             Console.WriteLine("1. Tính điểm trung bình và xếp loại");
             Console.WriteLine("2. Tính tiền hóa đơn có giảm giá");
             Console.WriteLine("3. Chọn loại khách hàng");

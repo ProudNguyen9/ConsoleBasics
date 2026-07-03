@@ -7,6 +7,7 @@ while (true)
     Console.WriteLine("1. Ngày 1");
     Console.WriteLine("2. Ngày 2");
     Console.WriteLine("3. Ngày 3");
+    Console.WriteLine("4. Ngày 4");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -30,6 +31,9 @@ while (true)
 
         case 3:
             Day03.Menu();
+            break;
+        case 4:
+            Day04.Menu();
             break;
 
         case 0:

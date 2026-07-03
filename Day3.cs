@@ -6,6 +6,8 @@ public static class Day03
     {
         while (true)
         {
+             Console.Clear();
+            Console.WriteLine("===== Day3 =====");
             Console.WriteLine("1. Nhập n số nguyên, tính tổng, trung bình, số lớn nhất");
             Console.WriteLine("2. In bảng cửu chương");
             Console.WriteLine("3. Menu quản lý tên");
