@@ -105,9 +105,192 @@ public static class Day05
     }
 
     public static void Bai2()
+{
+    List<Student> students = new List<Student> () ; 
+    while (true)
     {
+        Console.Clear();
+        Console.WriteLine("===== QUẢN LÝ SINH VIÊN =====");
+        Console.WriteLine("1. Thêm sinh viên");
+        Console.WriteLine("2. Xem danh sách");
+        Console.WriteLine("3. Tìm sinh viên");
+        Console.WriteLine("4. Xóa sinh viên");
+        Console.WriteLine("5. Thống kê số lượng");
+        Console.WriteLine("6. Thống kê học lực");
+        Console.WriteLine("0. Quay lại");
 
+        int choice;
+
+        while (true)
+        {
+            Console.Write("Chọn: ");
+            if (int.TryParse(Console.ReadLine(), out choice) &&
+                choice >= 0 && choice <= 6)
+                break;
+
+            Console.WriteLine("Lựa chọn không hợp lệ!");
+        }
+
+        switch (choice)
+        {
+            case 1:
+                Console.Write("Tên: ");
+                string name = Console.ReadLine();
+
+                int age;
+                while (true)
+                {
+                    Console.Write("Tuổi: ");
+                    if (int.TryParse(Console.ReadLine(), out age) && age > 0)
+                        break;
+
+                    Console.WriteLine("Tuổi không hợp lệ!");
+                }
+
+                double math;
+                while (true)
+                {
+                    Console.Write("Điểm Toán: ");
+                    if (double.TryParse(Console.ReadLine(), out math) &&
+                        math >= 0 && math <= 10)
+                        break;
+
+                    Console.WriteLine("Điểm phải từ 0 đến 10!");
+                }
+
+                double physics;
+                while (true)
+                {
+                    Console.Write("Điểm Lý: ");
+                    if (double.TryParse(Console.ReadLine(), out physics) &&
+                        physics >= 0 && physics <= 10)
+                        break;
+
+                    Console.WriteLine("Điểm phải từ 0 đến 10!");
+                }
+
+                double chemistry;
+                while (true)
+                {
+                    Console.Write("Điểm Hóa: ");
+                    if (double.TryParse(Console.ReadLine(), out chemistry) &&
+                        chemistry >= 0 && chemistry <= 10)
+                        break;
+
+                    Console.WriteLine("Điểm phải từ 0 đến 10!");
+                }
+
+                students.Add(new Student(name, age, math, physics, chemistry));
+
+                Console.WriteLine("Thêm thành công!");
+                break;
+
+            case 2:
+
+                if (students.Count == 0)
+                {
+                    Console.WriteLine("Danh sách trống!");
+                    break;
+                }
+
+                foreach (Student s in students)
+                {
+                   Console.WriteLine(s.ToString());
+                }
+
+                break;
+
+            case 3:
+
+                Console.Write("Nhập tên cần tìm: ");
+                string findName = Console.ReadLine();
+
+                Student ? student = students.Find(s =>
+                    s.Name.Equals(findName, StringComparison.OrdinalIgnoreCase));
+
+                if (student != null)
+                {
+                    Console.WriteLine($"Tên: {student.Name}");
+                    Console.WriteLine($"Tuổi: {student.Age}");
+                    Console.WriteLine($"ĐTB: {student.Average():F2}");
+                    Console.WriteLine($"Học lực: {student.Rank()}");
+                }
+                else
+                {
+                    Console.WriteLine("Không tìm thấy sinh viên.");
+                }
+
+                break;
+
+            case 4:
+
+                Console.Write("Nhập tên cần xóa: ");
+                string deleteName = Console.ReadLine();
+
+                Student ? removeStudent = students.Find(s =>
+                    s.Name.Equals(deleteName, StringComparison.OrdinalIgnoreCase));
+
+                if (removeStudent != null)
+                {
+                    students.Remove(removeStudent);
+                    Console.WriteLine("Xóa thành công!");
+                }
+                else
+                {
+                    Console.WriteLine("Không tìm thấy sinh viên.");
+                }
+
+                break;
+
+            case 5:
+
+                Console.WriteLine($"Tổng số sinh viên: {students.Count}");
+
+                break;
+
+            case 6:
+
+                int gioi = 0;
+                int kha = 0;
+                int trungBinh = 0;
+                int yeu = 0;
+
+                foreach (Student s in students)
+                {
+                    switch (s.Rank())
+                    {
+                        case "Giỏi":
+                            gioi++;
+                            break;
+
+                        case "Khá":
+                            kha++;
+                            break;
+
+                        case "Trung bình":
+                            trungBinh++;
+                            break;
+
+                        default:
+                            yeu++;
+                            break;
+                    }
+                }
+
+                Console.WriteLine($"Giỏi: {gioi}");
+                Console.WriteLine($"Khá: {kha}");
+                Console.WriteLine($"Trung bình: {trungBinh}");
+                Console.WriteLine($"Yếu: {yeu}");
+
+                break;
+
+            case 0:
+                return;
+        }
+
+        Console.WriteLine("\nNhấn phím bất kỳ để tiếp tục...");
+        Console.ReadKey();
     }
-
+}
 
 }
