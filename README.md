@@ -25,3 +25,10 @@ Day 2
 Day 3
 
  Lỗi em thường gặp là : quên dấu chấm phẩy , quên đóng ngoặc ,..
+
+
+merge: merge pull requests for Week 1 Day 4 and Day 5 into main
+
+    - Merge Pull Request: feature/week1-day4-Nguyen-Huu-Hao
+    - Merge Pull Request: feature/week1-day5-Nguyen-Huu-Hao
+    - Main now contains all Week 1 exercises (Day 1 - Day 5)
