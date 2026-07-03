@@ -6,8 +6,7 @@ public static class Day01
     {
         while (true)
         {
-            Console.Clear();
-            Console.WriteLine("===== DAY 01 =====");
+    
             Console.WriteLine("1. In thông tin cá nhân");
             Console.WriteLine("2. Tính tiền sản phẩm");
             Console.WriteLine("3. Tính tuổi");

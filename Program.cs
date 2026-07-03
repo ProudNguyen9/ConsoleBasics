@@ -29,7 +29,7 @@ while (true)
             break;
 
         case 3:
-            // Day03.Menu();
+            Day03.Menu();
             break;
 
         case 0:

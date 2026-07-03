@@ -1,4 +1,4 @@
-Day 1 
+Day 1
 
 bước 1  di chuyển thư mục hiện tại  vào project
  cd ConsoleBasics
@@ -8,7 +8,7 @@ bước 3 chọn  các bài để chạy  ví dụ
 bài 1 thì nhấn  số 1
  và nhập số liệu theo bài để xem kết quả
 
-Day 2 
+Day 2
 
 | ID | Chức năng              | Input                                        | Kết quả mong đợi                      |
 | -- | ------------------------ | -------------------------------------------- | ----------------------------------------- |
@@ -19,3 +19,7 @@ Day 2
 | 5  | Chọn loại khách hàng | Tổng tiền = 2.000.000, loại = Kim cương | Giảm 20%, thanh toán 1.600.000          |
 
  em dùng demical  bởi vì nó lưu dạng thập phân  thay vì  float hay double nó lưu dạng  nhị phân 64 bit nên có thể bị cắt lằm tròn và khoogn chính xác
+
+Day 3
+
+ Lỗi em thường gặp là : quên dấu chấm phẩy , quên đóng ngoặc ,..
