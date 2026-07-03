@@ -25,7 +25,7 @@ while (true)
             break;
 
         case 2:
-            // Day02.Menu();
+            Day02.Menu();
             break;
 
         case 3:
