@@ -1,10 +1,15 @@
-using System.Security.Cryptography.X509Certificates;
 
 namespace ConsoleBasics;
 
+public class Student
+{
+    public string Name { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
+}
 public static class Day04
 {
-    static List<string> names = new List<string>();
+    static List<Student> students = new();
     public static void Menu()
     {
         while (true)
@@ -34,7 +39,7 @@ public static class Day04
                     break;
 
                 case 2:
-                Timkiem();
+                    Timkiem();
                     break;
 
 
@@ -112,9 +117,9 @@ public static class Day04
         }
         name = name.Trim().ToLower();
 
-        foreach (string item in names)
+        foreach (Student item in students)
         {
-            if (item.ToLower() == name)
+            if (item.Name.ToLower() == name)
             {
                 Console.WriteLine("Đã tìm thấy.");
                 return;
@@ -134,27 +139,73 @@ public static class Day04
             return;
         }
 
-        names.Add(name.Trim());
+        Console.Write("Nhập mật khẩu: ");
+        string ? password = Console.ReadLine();
 
-        Console.WriteLine("Đã thêm thành công.");
+        if (!KiemTraMatKhau(password))
+        {
+            Console.WriteLine("Mật khẩu phải có ít nhất 8 ký tự và có 1 chữ hoa.");
+            return;
+        }
+
+        students.Add(new Student
+        {
+            Name = name.Trim(),
+            Password = password!,
+            CreatedAt = DateTime.Now
+        });
+
+        Console.WriteLine("Đã thêm sinh viên.");
+    }
+    public static bool KiemTraMatKhau(string password)
+    {
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            return false;
+        }
+
+        if (password.Length < 8)
+        {
+            return false;
+        }
+
+        foreach (char c in password)
+        {
+            if (char.IsUpper(c))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
     public static void XoaSinhVien()
     {
         Console.Write("Nhập tên cần xóa: ");
         string? name = Console.ReadLine();
 
-        if (names.Remove(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
-            Console.WriteLine("Đã xóa.");
+            Console.WriteLine("Tên không hợp lệ!");
+            return;
         }
-        else
+
+        for (int i = 0; i < students.Count; i++)
         {
-            Console.WriteLine("Không tìm thấy.");
+            if (students[i].Name.Equals(name.Trim(),
+                StringComparison.OrdinalIgnoreCase))
+            {
+                students.RemoveAt(i);
+                Console.WriteLine("Đã xóa.");
+                return;
+            }
         }
+
+        Console.WriteLine("Không tìm thấy.");
     }
     public static void XemDanhSach()
     {
-        if (names.Count == 0)
+        if (students.Count == 0)
         {
             Console.WriteLine("Danh sách trống.");
             return;
@@ -162,13 +213,16 @@ public static class Day04
 
         Console.WriteLine("Danh sách sinh viên:");
 
-        foreach (string item in names)
+        foreach (Student item in students)
         {
-            Console.WriteLine(item);
+            Console.WriteLine("--------------------------------------------");
+            Console.WriteLine($"Tên       : {item.Name}");
+            Console.WriteLine($"Mật khẩu  : {item.Password}");
+            Console.WriteLine($"Ngày tạo  : {item.CreatedAt:dd/MM/yyyy HH:mm:ss}");
         }
     }
     public static void DemSinhVien()
     {
-        Console.WriteLine($"Có {names.Count} sinh viên.");
+        Console.WriteLine($"Có {students.Count} sinh viên.");
     }
 }
