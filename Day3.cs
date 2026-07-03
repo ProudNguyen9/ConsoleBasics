@@ -131,7 +131,7 @@ public static class Day03
             {
                 case 1:
                     Console.Write("Nhập tên: ");
-                    string name = Console.ReadLine();
+                    string ? name = Console.ReadLine();
                     names.Add(name);
                     Console.WriteLine("Đã thêm!");
                     break;
@@ -154,7 +154,7 @@ public static class Day03
 
                 case 3:
                     Console.Write("Nhập tên cần tìm: ");
-                    string keyword = Console.ReadLine();
+                    string ? keyword = Console.ReadLine();
 
                     if (names.Contains(keyword))
                     {
